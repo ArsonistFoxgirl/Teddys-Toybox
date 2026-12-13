@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://c44mcnthrgkes"]
+
+[ext_resource type="Script" uid="uid://2ekmqw6upo6w" path="res://Misc/teddy.gd" id="1_7pav0"]
+[ext_resource type="PackedScene" uid="uid://bq1qkri1gfwof" path="res://Scenes/Enemies/beyblade_fast.tscn" id="2_jonb4"]
+[ext_resource type="PackedScene" uid="uid://ffouxdmyweq5" path="res://Misc/heart.tscn" id="2_qegxk"]
+[ext_resource type="PackedScene" uid="uid://bdd05i0uhauig" path="res://Scenes/Enemies/beyblade_slow.tscn" id="3_ag1ui"]
+[ext_resource type="PackedScene" uid="uid://b8oklfb1l8gly" path="res://Scenes/Enemies/car_fast.tscn" id="4_kurkv"]
+[ext_resource type="PackedScene" uid="uid://b0rmd4qd1pod3" path="res://Scenes/Enemies/car_slow.tscn" id="5_0a5p2"]
+[ext_resource type="PackedScene" uid="uid://cuf1ul5f524it" path="res://Scenes/Enemies/slime_green.tscn" id="6_rqha8"]
+[ext_resource type="PackedScene" uid="uid://dbiu5i5h3axrv" path="res://Scenes/Enemies/yellow_slime.tscn" id="7_6shxo"]
+[ext_resource type="PackedScene" uid="uid://bkiba2dbyjs8k" path="res://Misc/bullet.tscn" id="9_ag1ui"]
+[ext_resource type="Texture2D" uid="uid://bmfq2mewwf11k" path="res://Sprites/bear.png" id="10_kurkv"]
+[ext_resource type="Texture2D" uid="uid://cwr1dbevn56xi" path="res://Sprites/heart.png" id="11_0a5p2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7pav0"]
+radius = 16.0
+height = 50.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0kl50"]
+size = Vector2(39, 38.000004)
+
+[node name="Teddy" type="CharacterBody2D" unique_id=2078199398]
+z_index = 5
+collision_mask = 32
+script = ExtResource("1_7pav0")
+maxHealth = 800
+damage = 25
+knockback = 10.0
+Enemies = Array[PackedScene]([ExtResource("2_jonb4"), ExtResource("3_ag1ui"), ExtResource("4_kurkv"), ExtResource("5_0a5p2"), ExtResource("6_rqha8"), ExtResource("7_6shxo")])
+heart = ExtResource("2_qegxk")
+heartMax = 2
+bullet = ExtResource("9_ag1ui")
+
+[node name="Bear" type="Sprite2D" parent="." unique_id=857180354]
+texture = ExtResource("10_kurkv")
+
+[node name="Heart" type="Sprite2D" parent="." unique_id=769842388]
+texture = ExtResource("11_0a5p2")
+
+[node name="Timer" type="Timer" parent="." unique_id=1380622741]
+one_shot = true
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1143609416]
+collision_layer = 24
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=998900055]
+position = Vector2(0, 1)
+shape = SubResource("CapsuleShape2D_7pav0")
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=999213744]
+position = Vector2(-1.9670125e-07, 6.5)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_0kl50")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="area_exited" from="Hurtbox" to="." method="_on_hurtbox_area_exited"]

@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://dru8taf1j7s06"]
+
+[ext_resource type="Script" uid="uid://c01hdu105w7x0" path="res://Misc/basic_chest.gd" id="1_33w4l"]
+[ext_resource type="Texture2D" uid="uid://bugkbnffvdb43" path="res://Sprites/RPG Chests.png" id="2_mkypm"]
+[ext_resource type="PackedScene" uid="uid://cxlr3oycvhyxd" path="res://Scenes/Cards/card_spawner.tscn" id="3_28n05"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_33w4l"]
+atlas = ExtResource("2_mkypm")
+region = Rect2(0, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mkypm"]
+atlas = ExtResource("2_mkypm")
+region = Rect2(0, 20, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_28n05"]
+atlas = ExtResource("2_mkypm")
+region = Rect2(0, 40, 20, 23)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2pldy"]
+atlas = ExtResource("2_mkypm")
+region = Rect2(0, 63, 20, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v3c2i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_33w4l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mkypm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_28n05")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2pldy")
+}],
+"loop": false,
+"name": &"Open",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exr2q"]
+
+[node name="Basic Chest" type="Area2D" unique_id=279813783]
+z_index = 6
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_33w4l")
+
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1870585930]
+sprite_frames = SubResource("SpriteFrames_v3c2i")
+animation = &"Open"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=828602083]
+shape = SubResource("RectangleShape2D_exr2q")
+
+[node name="CardSpawner" parent="." unique_id=1004718977 instance=ExtResource("3_28n05")]
+position = Vector2(0, 27)
+Common = 45
+Uncommon = 35
+Rare = 15
+Epic = 5
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="animation_finished" from="sprite" to="." method="_on_sprite_animation_finished"]

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://c4agm4ygca3fk"]
+
+[ext_resource type="Script" uid="uid://d2dy8ly6gnmcb" path="res://Misc/card.gd" id="1_cq7vl"]
+[ext_resource type="Texture2D" uid="uid://bxrevnkat6hbu" path="res://Sprites/upgrades.png" id="2_jvw6v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_20it1"]
+size = Vector2(32, 40)
+
+[node name="Card" type="Area2D" unique_id=1909477112]
+z_index = 6
+collision_layer = 64
+collision_mask = 2
+script = ExtResource("1_cq7vl")
+damageMult = 0.7
+damageUp = true
+Mult = true
+description = "Adds 70% More Damage"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1680574385]
+texture = ExtResource("2_jvw6v")
+region_enabled = true
+region_rect = Rect2(128, 0, 32, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2010883994]
+shape = SubResource("RectangleShape2D_20it1")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

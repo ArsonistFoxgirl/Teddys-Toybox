@@ -1,0 +1,314 @@
+[gd_scene format=3 uid="uid://ow6f4od5fytv"]
+
+[ext_resource type="Texture2D" uid="uid://dtxdspehknsj" path="res://Sprites/icon.svg" id="1_cgmvo"]
+[ext_resource type="FontFile" uid="uid://oiif3l6m8d88" path="res://Misc/ByteBounce.ttf" id="1_n45e2"]
+[ext_resource type="Script" uid="uid://djeikblbmgb07" path="res://Scripts/menu_button_base.gd" id="1_sjmnu"]
+[ext_resource type="Script" uid="uid://cr280kwf5k7yk" path="res://Scripts/play_button.gd" id="2_vh8u0"]
+[ext_resource type="Script" uid="uid://df1fr2dwwp0ww" path="res://Scripts/quit.gd" id="4_wpaqk"]
+
+[node name="Main Menu" type="Control" unique_id=1323266914]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Main Menu" type="Panel" parent="." unique_id=868408311]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 270.0
+
+[node name="Play Button" type="Button" parent="Main Menu" unique_id=704802801]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -58.0
+offset_right = 50.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("../Settings Button")
+focus_neighbor_right = NodePath("../Quit Button")
+focus_neighbor_bottom = NodePath("../Settings Button")
+focus_next = NodePath("../Settings Button")
+focus_previous = NodePath("../Credits")
+script = ExtResource("2_vh8u0")
+GameScene = "res://Scenes/Rooms/lobby.tscn"
+
+[node name="Label" type="Label" parent="Main Menu/Play Button" unique_id=1316150959]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_n45e2")
+theme_override_font_sizes/font_size = 24
+text = "Play"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Settings Button" type="Button" parent="Main Menu" unique_id=1416103638 node_paths=PackedStringArray("currentMenu", "nextMenu")]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_right = 50.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("../Achievements")
+focus_neighbor_top = NodePath("../Play Button")
+focus_neighbor_right = NodePath("../Quit Button")
+focus_neighbor_bottom = NodePath("../Achievements")
+focus_next = NodePath("../Quit Button")
+focus_previous = NodePath("../Play Button")
+disabled = true
+script = ExtResource("1_sjmnu")
+currentMenu = NodePath("..")
+nextMenu = NodePath("../../Settings Menu")
+
+[node name="Label" type="Label" parent="Main Menu/Settings Button" unique_id=29845197]
+modulate = Color(1, 1, 1, 0.35686275)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_n45e2")
+theme_override_font_sizes/font_size = 24
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Quit Button" type="Button" parent="Main Menu" unique_id=2129387335 node_paths=PackedStringArray("currentMenu", "nextMenu")]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = 58.0
+offset_right = 50.0
+offset_bottom = 106.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("../Settings Button")
+focus_neighbor_top = NodePath("../Play Button")
+focus_neighbor_right = NodePath("../Credits")
+focus_neighbor_bottom = NodePath("../Credits")
+focus_next = NodePath("../Achievements")
+focus_previous = NodePath("../Settings Button")
+script = ExtResource("1_sjmnu")
+currentMenu = NodePath("..")
+nextMenu = NodePath("../../Quit Menu")
+
+[node name="Label" type="Label" parent="Main Menu/Quit Button" unique_id=2125796463]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_n45e2")
+theme_override_font_sizes/font_size = 24
+text = "Quit"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Achievements" type="TextureButton" parent="Main Menu" unique_id=803917085]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 1.0
+offset_top = 519.0
+offset_right = 129.0
+offset_bottom = 647.0
+focus_neighbor_top = NodePath("../Settings Button")
+focus_neighbor_right = NodePath("../Settings Button")
+focus_next = NodePath("../Credits")
+focus_previous = NodePath("../Quit Button")
+disabled = true
+texture_normal = ExtResource("1_cgmvo")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Main Menu/Achievements" unique_id=1135871924]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+text = "Achievments
+or smth"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Credits" type="TextureButton" parent="Main Menu" unique_id=924865679]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 1020.0
+offset_top = 516.0
+offset_right = 1148.0
+offset_bottom = 644.0
+focus_neighbor_left = NodePath("../Quit Button")
+focus_neighbor_top = NodePath("../Quit Button")
+focus_next = NodePath("../Play Button")
+focus_previous = NodePath("../Achievements")
+disabled = true
+texture_normal = ExtResource("1_cgmvo")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Main Menu/Credits" unique_id=1632082546]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+text = "Credits"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Main Menu" unique_id=2146968432]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 44.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_n45e2")
+theme_override_font_sizes/font_size = 64
+text = "Teddy's Toybox"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Settings Menu" type="Panel" parent="." unique_id=1007994110]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Main" type="Panel" parent="Settings Menu" unique_id=639312737]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Back Button" type="Button" parent="Settings Menu/Main" unique_id=1918873097 node_paths=PackedStringArray("currentMenu", "nextMenu")]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = 57.0
+offset_right = 50.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sjmnu")
+currentMenu = NodePath("../..")
+nextMenu = NodePath("../../../Main Menu")
+
+[node name="Label" type="Label" parent="Settings Menu/Main/Back Button" unique_id=793241786]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_n45e2")
+theme_override_font_sizes/font_size = 48
+text = "<"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Controls" type="Panel" parent="Settings Menu" unique_id=526990972]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="Quit Menu" type="Panel" parent="." unique_id=333744751]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Yes Button" type="Button" parent="Quit Menu" unique_id=805775362]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_right = -50.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_wpaqk")
+
+[node name="Label" type="Label" parent="Quit Menu/Yes Button" unique_id=1436312800]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_n45e2")
+theme_override_font_sizes/font_size = 24
+text = "Yes"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="No Button" type="Button" parent="Quit Menu" unique_id=879689659 node_paths=PackedStringArray("currentMenu", "nextMenu")]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 50.0
+offset_right = 150.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sjmnu")
+currentMenu = NodePath("..")
+nextMenu = NodePath("../../Main Menu")
+
+[node name="Label" type="Label" parent="Quit Menu/No Button" unique_id=2098029894]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_n45e2")
+theme_override_font_sizes/font_size = 24
+text = "No"
+horizontal_alignment = 1
+vertical_alignment = 1

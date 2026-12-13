@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dph8l2euh23mo"]
+
+[ext_resource type="Script" uid="uid://0e1vw77m4xl2" path="res://Scripts/puddle.gd" id="1_jstgl"]
+[ext_resource type="Texture2D" uid="uid://duacb6g60wtqs" path="res://Sprites/water_balloon.png" id="2_xhiyn"]
+
+[node name="Puddle" type="Node2D" unique_id=1458322424]
+z_index = 11
+script = ExtResource("1_jstgl")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1406779780]
+texture = ExtResource("2_xhiyn")
+region_enabled = true
+region_rect = Rect2(144, 144, 48, 48)
