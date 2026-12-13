@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cxlr3oycvhyxd"]
+
+[ext_resource type="Script" uid="uid://b407c3q3yfvu6" path="res://Misc/card_spawner.gd" id="1_hvbxq"]
+
+[node name="CardSpawner" type="Node2D" unique_id=1004718977]
+script = ExtResource("1_hvbxq")

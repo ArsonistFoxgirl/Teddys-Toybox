@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://b0rmd4qd1pod3"]
+
+[ext_resource type="Script" uid="uid://ctrvyjvr3y8we" path="res://Scripts/Enemies/car.gd" id="1_7ycpy"]
+[ext_resource type="Texture2D" uid="uid://cnk2cjr83vqn3" path="res://Sprites/car.png" id="1_pr8mx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ycpy"]
+atlas = ExtResource("1_pr8mx")
+region = Rect2(0, 16, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ie7pe"]
+atlas = ExtResource("1_pr8mx")
+region = Rect2(0, 32, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2gojx"]
+atlas = ExtResource("1_pr8mx")
+region = Rect2(48, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5uvd5"]
+atlas = ExtResource("1_pr8mx")
+region = Rect2(64, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_26r0i"]
+atlas = ExtResource("1_pr8mx")
+region = Rect2(48, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4uarg"]
+atlas = ExtResource("1_pr8mx")
+region = Rect2(64, 0, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xd68e"]
+atlas = ExtResource("1_pr8mx")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxxfq"]
+atlas = ExtResource("1_pr8mx")
+region = Rect2(32, 24, 16, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bfya1"]
+atlas = ExtResource("1_pr8mx")
+region = Rect2(32, 0, 16, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5ullc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ycpy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ie7pe")
+}],
+"loop": true,
+"name": &"Charge_1",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2gojx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5uvd5")
+}],
+"loop": true,
+"name": &"Charge_2",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_26r0i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4uarg")
+}],
+"loop": true,
+"name": &"Charge_3",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xd68e")
+}],
+"loop": true,
+"name": &"Idle_1",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bxxfq")
+}],
+"loop": true,
+"name": &"Idle_2",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bfya1")
+}],
+"loop": true,
+"name": &"Idle_3",
+"speed": 1.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nh6gg"]
+size = Vector2(22, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pr8mx"]
+size = Vector2(8, 16)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t0id7"]
+radius = 6.0
+height = 26.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7ycpy"]
+radius = 6.0
+height = 20.0
+
+[node name="Car_Slow" type="CharacterBody2D" unique_id=1938385771]
+z_index = 12
+collision_mask = 32
+script = ExtResource("1_7ycpy")
+MaxHealth = 20
+damage = 15
+Knockback = 200.0
+Recoil = 10.0
+movementSpeed = 200.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=2041487927]
+position = Vector2(0, -1)
+sprite_frames = SubResource("SpriteFrames_5ullc")
+animation = &"Charge_1"
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1033788263]
+position = Vector2(0, 1)
+collision_layer = 24
+collision_mask = 6
+
+[node name="HurtboxH" type="CollisionShape2D" parent="Hurtbox" unique_id=1409127827]
+shape = SubResource("RectangleShape2D_nh6gg")
+
+[node name="HurtboxV" type="CollisionShape2D" parent="Hurtbox" unique_id=1506154740]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_pr8mx")
+
+[node name="HitboxH" type="CollisionShape2D" parent="." unique_id=1770950962]
+position = Vector2(0, 1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_t0id7")
+
+[node name="HitboxV" type="CollisionShape2D" parent="." unique_id=1805891879]
+shape = SubResource("CapsuleShape2D_7ycpy")
+
+[node name="recoil" type="Timer" parent="." unique_id=1549011779]
+wait_time = 0.3
+one_shot = true
+
+[node name="Look" type="Timer" parent="." unique_id=1090402212]
+wait_time = 1.75
+one_shot = true
+
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="area_exited" from="Hurtbox" to="." method="_on_hurtbox_area_exited"]
+[connection signal="timeout" from="recoil" to="." method="_on_recoil_timeout"]
+[connection signal="timeout" from="Look" to="." method="_on_look_timeout"]

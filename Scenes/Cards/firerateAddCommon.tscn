@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bqni1gfopwvg"]
+
+[ext_resource type="Script" uid="uid://d2dy8ly6gnmcb" path="res://Misc/card.gd" id="1_evtrf"]
+[ext_resource type="Texture2D" uid="uid://bxrevnkat6hbu" path="res://Sprites/upgrades.png" id="2_nwhwg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_20it1"]
+size = Vector2(32, 40)
+
+[node name="Card" type="Area2D" unique_id=1909477112]
+z_index = 6
+collision_layer = 64
+collision_mask = 2
+script = ExtResource("1_evtrf")
+fireRateAdd = -0.1
+firerateUp = true
+description = "Fire 0.1 Seconds Faster"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1680574385]
+texture = ExtResource("2_nwhwg")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2010883994]
+shape = SubResource("RectangleShape2D_20it1")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

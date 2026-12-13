@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://dbiu5i5h3axrv"]
+
+[ext_resource type="Script" uid="uid://beqwmlvxywy5t" path="res://Scripts/Enemies/basic_enemy.gd" id="1_gdies"]
+[ext_resource type="Texture2D" uid="uid://cnggo1kel5k2p" path="res://Sprites/slimes.png" id="2_h3e4j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1dq1d"]
+atlas = ExtResource("2_h3e4j")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jas81"]
+atlas = ExtResource("2_h3e4j")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ugtjn"]
+atlas = ExtResource("2_h3e4j")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_roevp"]
+atlas = ExtResource("2_h3e4j")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_58nj2"]
+atlas = ExtResource("2_h3e4j")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vnt6r"]
+atlas = ExtResource("2_h3e4j")
+region = Rect2(80, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bd2op"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1dq1d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jas81")
+}],
+"loop": true,
+"name": &"1",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ugtjn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_roevp")
+}],
+"loop": true,
+"name": &"2",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_58nj2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vnt6r")
+}],
+"loop": true,
+"name": &"3",
+"speed": 2.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fecjr"]
+radius = 6.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lal1l"]
+radius = 4.0
+height = 14.0
+
+[node name="Yellow Slime" type="CharacterBody2D" unique_id=2015078976]
+z_index = 4
+collision_mask = 32
+slide_on_ceiling = false
+script = ExtResource("1_gdies")
+MaxHealth = 15
+damage = 15
+Knockback = 150.0
+movementSpeed = 55.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=489974055]
+z_index = 12
+sprite_frames = SubResource("SpriteFrames_bd2op")
+animation = &"3"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=108292581]
+path_desired_distance = 5.0
+target_desired_distance = 5.0
+path_max_distance = 10.0
+path_postprocessing = 1
+debug_use_custom = true
+debug_path_custom_color = Color(0.86903644, 0.06823212, 5.7756904e-07, 1)
+debug_path_custom_line_width = 1.0
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1135061026]
+collision_layer = 24
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=158646219]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_fecjr")
+
+[node name="Timer" type="Timer" parent="." unique_id=393297911]
+wait_time = 0.5
+one_shot = true
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=295443826]
+position = Vector2(0, 2)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_lal1l")
+
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="area_exited" from="Hurtbox" to="." method="_on_hurtbox_area_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

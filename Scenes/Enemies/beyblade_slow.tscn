@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bdd05i0uhauig"]
+
+[ext_resource type="Script" uid="uid://cri1lvda3jdca" path="res://Scripts/Enemies/beyblade.gd" id="1_l4khb"]
+[ext_resource type="Texture2D" uid="uid://dcw4nbjqoiydg" path="res://Sprites/beyblade.png" id="2_lmfhy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmfhy"]
+atlas = ExtResource("2_lmfhy")
+region = Rect2(0, 0, 17, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ykda8"]
+atlas = ExtResource("2_lmfhy")
+region = Rect2(0, 16, 17, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hun2r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lmfhy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ykda8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_je1vq"]
+radius = 7.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l4khb"]
+radius = 6.0
+
+[node name="Beyblade_Slow" type="CharacterBody2D" unique_id=1084701583]
+z_index = 12
+collision_mask = 32
+script = ExtResource("1_l4khb")
+MaxHealth = 15
+damage = 8
+Knockback = 150.0
+movementSpeed = 60.0
+maxSpeed = 600.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=547393250]
+sprite_frames = SubResource("SpriteFrames_hun2r")
+autoplay = "default"
+
+[node name="Hitbox" type="CollisionShape2D" parent="." unique_id=1321219142]
+shape = SubResource("CircleShape2D_je1vq")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=439441718]
+collision_layer = 24
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1146509177]
+shape = SubResource("CircleShape2D_l4khb")
+
+[node name="Left" type="RayCast2D" parent="." unique_id=1208154698]
+target_position = Vector2(-8, 0)
+collision_mask = 40
+
+[node name="Right" type="RayCast2D" parent="." unique_id=767168237]
+target_position = Vector2(8, 0)
+collision_mask = 40
+
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
+[connection signal="area_exited" from="Hurtbox" to="." method="_on_hurtbox_area_exited"]
